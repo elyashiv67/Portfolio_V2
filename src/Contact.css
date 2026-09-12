@@ -1,6 +1,7 @@
 .contact {
     border-top: 1px solid var(--border);
     display: flex; flex-direction: column; align-items: center; text-align: center;
+    max-width: var(--content-max); margin: 0 auto;
 }
 .contact-heading {
     font-family: var(--serif); font-style: italic;
@@ -15,9 +16,13 @@
     transition: color 0.2s, border-color 0.2s;
 }
 .contact-email:hover { color: var(--accent); border-color: var(--accent); }
-.socials { display: flex; gap: 2rem; margin-top: 3rem; }
+.socials { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; justify-content: center; }
 .socials a {
     font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
     color: var(--muted); text-decoration: none; transition: color 0.2s;
 }
 .socials a:hover { color: var(--accent); }
+
+@media (max-width: 560px) {
+    .socials { gap: 1.4rem; }
+}

@@ -1,6 +1,7 @@
 .about { border-top: 1px solid var(--border); }
 .about-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    max-width: var(--content-max); margin: 0 auto;
 }
 .about-heading {
     font-family: var(--serif); font-style: italic;
@@ -21,9 +22,13 @@
     font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--text); border: 1px solid var(--border);
     padding: 0.35rem 0.8rem; border-radius: 2px;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
 }
-.skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+.skill-tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,245,66,0.06); transform: translateY(-1px); }
+
+@media (max-width: 1024px) {
+.about-grid { gap: 3rem; }
+}
 
 @media (max-width: 768px) {
 .about-grid{
@@ -34,4 +39,5 @@
     text-align: center;
     justify-self: center;
 }
+.skills-list { justify-content: center; }
 }

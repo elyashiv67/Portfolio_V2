@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Hebrew:wght@400;500;700;800&family=Noto+Serif+Hebrew:wght@400;700&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -10,8 +10,12 @@
   --muted: #888;
   --accent: #c8f542;
   --accent2: #ff6b35;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Syne', sans-serif;
+  /* Hebrew fallbacks are appended, not swapped in — Latin text keeps rendering
+     in Syne/Instrument Serif exactly as before; only Hebrew glyphs (which
+     those fonts lack) fall through to the Noto faces. */
+  --serif: 'Instrument Serif', 'Noto Serif Hebrew', Georgia, serif;
+  --sans: 'Syne', 'Noto Sans Hebrew', sans-serif;
+  --content-max: 1360px;
 }
 
 html { scroll-behavior: smooth; }
@@ -21,6 +25,35 @@ body {
   color: var(--text);
   font-family: var(--sans);
   /*cursor: none;*/
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Hebrew reads naturally without the wide tracked-out, all-caps treatment
+   used for the Latin UI chrome — this keeps RTL copy comfortable to read. */
+html[dir="rtl"] .nav-links a,
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .hero-tag,
+html[dir="rtl"] .hero-line,
+html[dir="rtl"] .btn-primary,
+html[dir="rtl"] .btn-ghost,
+html[dir="rtl"] .project-tag,
+html[dir="rtl"] .skill-tag,
+html[dir="rtl"] .socials a,
+html[dir="rtl"] .contact-email,
+html[dir="rtl"] .lang-switch button {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* Custom cursor */
@@ -62,7 +95,9 @@ nav.scrolled {
   font-family: var(--serif); font-style: italic;
   font-size: 1.5rem; color: var(--text);
   text-decoration: none; letter-spacing: -0.01em;
+  white-space: nowrap;
 }
+.nav-right { display: flex; align-items: center; gap: 2.5rem; }
 .nav-links { display: flex; gap: 2.5rem; list-style: none; }
 .nav-links a {
   color: var(--muted); text-decoration: none;
@@ -70,6 +105,21 @@ nav.scrolled {
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent); }
+
+.lang-switch {
+  display: flex; border: 1px solid var(--border); border-radius: 3px;
+  overflow: hidden; flex-shrink: 0;
+}
+.lang-switch button {
+  background: transparent; border: none; color: var(--muted);
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.4rem 0.7rem; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-switch button + button { border-inline-start: 1px solid var(--border); }
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button.active { background: var(--accent); color: var(--bg); }
 
 a{
   /*cursor: none;*/
@@ -108,7 +158,14 @@ a:hover {
   content: ''; width: 1px; height: 80px; background: var(--border);
   display: block;
 }
-.hero-content { position: relative; z-index: 1; }
+/* In RTL the nav logo swaps to the right (same corner as this label), so
+   move the label to the left where the short nav links now sit instead —
+   mirrors how the English layout avoids the logo. */
+html[dir="rtl"] .hero-line {
+  right: auto;
+  left: 3rem;
+}
+.hero-content { position: relative; z-index: 1; max-width: var(--content-max); margin: 0 auto; width: 100%; }
 .hero-tag {
   display: inline-block;
   font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
@@ -154,14 +211,15 @@ a:hover {
 }
 
 /* Section shared */
-section { padding: 7rem 3rem; }
+section { padding: 7rem 3rem; scroll-margin-top: 90px; }
 .section-label {
   display: flex; align-items: center; gap: 1rem;
   font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 3.5rem;
+  color: var(--muted);
+  max-width: var(--content-max); margin-inline: auto; margin-bottom: 3.5rem;
 }
 .section-label::before {
-  content: ''; width: 40px; height: 1px; background: var(--accent);
+  content: ''; width: 40px; height: 1px; background: var(--accent); flex-shrink: 0;
 }
 
 
@@ -170,21 +228,43 @@ footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 3rem;
   display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
 }
 footer span { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
 
 /* Animations */
-.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
 .fade-in.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { opacity: 1; transform: none; transition: none; }
+  .btn-primary:hover, .btn-ghost:hover, a:hover { transform: none; }
+}
 
 
 
 @media (max-width: 768px) {
   nav { padding: 1.2rem 1.5rem; }
   .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  section { scroll-margin-top: 120px; }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-  .nav-links { gap: 1.5rem; }
+  .nav-right { gap: 1.2rem; }
+  .nav-links { gap: 1.2rem; }
+}
+
+@media (max-width: 560px) {
+  nav { padding: 1rem 1.2rem; }
+  .nav-links { gap: 0.9rem; }
+  .nav-links a { font-size: 0.7rem; }
+  .nav-logo { font-size: 1.25rem; }
+  .hero-line { display: none; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions a { text-align: center; }
 }
 
 

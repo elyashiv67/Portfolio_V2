@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import About from "./About";
 import Work from "./Work";
 import Contact from "./Contact";
+import { useLanguage } from "./i18n/useLanguage.js";
 
 function useCursor() {
     const dotRef = useRef(null);
@@ -66,6 +67,7 @@ export default function Portfolio() {
     useFadeIn();
     const scrolled = useScrolled();
     useWakeServer();
+    const { lang, setLang, t } = useLanguage();
 
     return (
         <>
@@ -78,29 +80,49 @@ export default function Portfolio() {
 
             {/* Nav */}
             <nav className={scrolled ? "scrolled" : ""}>
-                <a href="#" className="nav-logo">Elyashiv Swisa</a>
-                <ul className="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+                <a href="#" className="nav-logo">{t.nav.logo}</a>
+                <div className="nav-right">
+                    <ul className="nav-links">
+                        <li><a href="#about">{t.nav.about}</a></li>
+                        <li><a href="#work">{t.nav.work}</a></li>
+                        <li><a href="#contact">{t.nav.contact}</a></li>
+                    </ul>
+                    <div className="lang-switch" role="group" aria-label="Language">
+                        <button
+                            type="button"
+                            className={lang === "en" ? "active" : ""}
+                            aria-pressed={lang === "en"}
+                            onClick={() => setLang("en")}
+                        >
+                            EN
+                        </button>
+                        <button
+                            type="button"
+                            className={lang === "he" ? "active" : ""}
+                            aria-pressed={lang === "he"}
+                            onClick={() => setLang("he")}
+                        >
+                            עב
+                        </button>
+                    </div>
+                </div>
             </nav>
 
             {/* Hero */}
             <section className="hero">
                 <div className="hero-bg" />
-                <div className="hero-line">Available for work</div>
+                <div className="hero-line">{t.hero.available}</div>
                 <div className="hero-content">
-                    <div className="hero-tag">Portfolio — 2025</div>
+                    <div className="hero-tag">{t.hero.tag}</div>
                     <h1 className="hero-name">
-                        <br /><span>Elyashiv Swisa</span><br />
+                        <br /><span>{t.hero.name}</span><br />
                     </h1>
                     <p className="hero-desc">
-                        I have a deep love for coding and lifelong learning, driven by a strong belief in hard work and dedication.
+                        {t.hero.desc}
                     </p>
                     <div className="hero-actions">
-                        <a href="#work" className="btn-primary">View Work</a>
-                        <a href="#contact" className="btn-ghost">Get in Touch</a>
+                        <a href="#work" className="btn-primary">{t.hero.viewWork}</a>
+                        <a href="#contact" className="btn-ghost">{t.hero.getInTouch}</a>
                     </div>
                 </div>
             </section>
@@ -111,8 +133,8 @@ export default function Portfolio() {
 
             {/* Footer */}
             <footer>
-                <span>© 2025 Elyashiv swisa</span>
-                <span>Designed & built by me</span>
+                <span>{t.footer.copyright}</span>
+                <span>{t.footer.tagline}</span>
             </footer>
         </>
     );
