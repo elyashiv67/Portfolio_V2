@@ -110,7 +110,12 @@ export default function Portfolio() {
 
             {/* Hero */}
             <section className="hero">
-                <div className="hero-bg" />
+                <div className="hero-bg" aria-hidden="true">
+                    <span className="hero-field hero-field-lime" />
+                    <span className="hero-field hero-field-teal" />
+                    <span className="hero-field hero-field-ember" />
+                    <span className="hero-grain" />
+                </div>
                 <div className="hero-line">{t.hero.available}</div>
                 <div className="hero-content">
                     <div className="hero-tag">{t.hero.tag}</div>
