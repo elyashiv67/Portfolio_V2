@@ -1,48 +1,101 @@
-.work { border-top: 1px solid var(--border); }
-.projects-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.5px; background: var(--border);
-    max-width: var(--content-max); margin: 0 auto;
+/* ============ Project cards ============ */
+.proj { display: flex; flex-direction: column; padding: 0; }
+.proj-wide { grid-column: span 2; }
+
+.shot {
+  position: relative; flex: none; overflow: hidden;
+  margin: 12px 12px 0; border-radius: 14px; border: 1px solid var(--line);
+  background: #0a0a0a; aspect-ratio: 16 / 10;
 }
-.project-card {
-    background: var(--bg); padding: 2.4rem;
-    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-    display: flex; flex-direction: column; gap: 1.2rem;
-    position: relative; z-index: 0;
+.proj-wide .shot { aspect-ratio: 16 / 8; }
+.shot-bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: 26px;
+  display: flex; align-items: center; gap: 6px; padding: 0 12px;
+  background: rgba(18, 18, 18, 0.94); border-bottom: 1px solid var(--line);
 }
-.project-card:hover {
-    background: var(--surface);
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(0,0,0,0.35);
-    z-index: 1;
+.shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3a; flex: none; }
+.shot-bar span {
+  margin-left: 10px; font-size: 0.8125rem; color: #8a8a8a;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.project-num {
-    font-family: var(--serif); font-style: italic;
-    color: var(--accent); font-size: 1rem;
+.shot img {
+  position: absolute; top: 26px; left: 0; width: 100%; height: calc(100% - 26px);
+  object-fit: cover; object-position: top center;
+  transition: transform 0.7s var(--ease);
 }
-.project-title {
-    font-size: 1.5rem; font-weight: 700; line-height: 1.3;
-    transition: color 0.2s ease;
-}
-.project-card:hover .project-title { color: var(--accent); }
-.project-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; flex: 1; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.project-tag {
-    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--muted); background: var(--border); padding: 0.25rem 0.6rem; border-radius: 2px;
-}
-.project-link {
-    align-self: flex-start; color: var(--accent); font-size: 0.78rem;
-    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
-    display: flex; align-items: center; gap: 0.4rem;
-    /*cursor: none;*/
-    transition: gap 0.3s ease, transform 0.3s ease, opacity 0.2s ease;
-}
-.project-link:hover {
-    gap: 0.8rem;
-    transform: scale(1.08) translateX(2px);
+@media (hover: hover) { .proj:hover .shot img { transform: scale(1.04); } }
+
+.proj-body { display: flex; flex-direction: column; gap: 0.7rem; flex: 1; padding: clamp(18px, 2vw, 26px); }
+.proj-body h3 { font-size: clamp(1.2rem, 1.6vw, 1.45rem); font-weight: 700; line-height: 1.25; }
+.proj-body p { color: var(--muted); font-size: 0.95rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li {
+  font-size: 0.8125rem; color: var(--lime);
+  background: rgba(200, 245, 66, 0.08); border-radius: 999px; padding: 0.22rem 0.65rem;
 }
 
-@media (max-width: 560px) {
-    .project-card { padding: 1.8rem; }
+.acts { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 0.6rem; }
+.acts .btn { min-height: 44px; padding: 0 1.1rem; font-size: 0.9rem; }
+.no-live { flex: 1; font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
+
+/* Card 2 sits beside the wide card: let its screenshot absorb the extra
+   height so the buttons line up with the wide card's. */
+@media (min-width: 961px) {
+  .projects > .proj:nth-child(2) .shot { aspect-ratio: auto; flex: 1 1 auto; min-height: 220px; }
+  .projects > .proj:nth-child(2) .proj-body { flex: none; }
+}
+
+/* ============ Hardware board drawing ============ */
+.board {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(70% 80% at 50% 40%, #16302a, #0a0f0d);
+}
+.pcb {
+  position: relative; width: 62%; aspect-ratio: 1.7; border-radius: 10px;
+  background: linear-gradient(160deg, #1f5d4f, #123a31);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.pcb::before, .pcb::after {
+  content: ''; position: absolute; left: 8%; right: 8%; height: 7px; opacity: 0.85;
+  background: repeating-linear-gradient(90deg, #c9c3a8 0 5px, transparent 5px 11px);
+}
+.pcb::before { top: -4px; }
+.pcb::after { bottom: -4px; }
+.chip {
+  position: absolute; left: 36%; top: 28%; width: 30%; height: 44%; border-radius: 5px;
+  background: linear-gradient(160deg, #2a2a2a, #121212); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.chip::after { content: ''; position: absolute; inset: 18%; border: 1px solid #333; border-radius: 3px; }
+.led { position: absolute; right: 12%; width: 9px; height: 9px; border-radius: 50%; }
+.led-a { top: 22%; background: var(--lime); box-shadow: 0 0 12px 3px rgba(200, 245, 66, 0.7); }
+.led-b { top: 46%; background: var(--ember); box-shadow: 0 0 12px 3px rgba(255, 107, 53, 0.6); }
+.led-c { top: 70%; background: #3a3a3a; }
+.antenna {
+  position: absolute; left: 8%; top: 22%; width: 18%; height: 56%; opacity: 0.6;
+  border: 2px solid #c9c3a8; border-right: 0; border-radius: 4px 0 0 4px;
+}
+.pcb-two { position: absolute; width: 40%; }
+.pcb-two:nth-child(1) { left: 8%; top: 22%; }
+.pcb-two:nth-child(2) { right: 8%; top: 42%; }
+.pcb-two .led-a, .pcb-two .led-b { top: 40%; }
+.wifi {
+  position: absolute; left: 50%; top: 30%; transform: translateX(-50%);
+  width: 44px; height: 22px; border: 2px solid rgba(200, 245, 66, 0.55); border-bottom: 0; border-radius: 44px 44px 0 0;
+}
+.wifi::after {
+  content: ''; position: absolute; left: 8px; right: 8px; top: 6px; height: 10px;
+  border: 2px solid rgba(200, 245, 66, 0.8); border-bottom: 0; border-radius: 30px 30px 0 0;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 960px) {
+  .proj-wide .shot { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+  .proj-wide { grid-column: auto; }
+  .proj-wide .shot { aspect-ratio: 16 / 10; }
+  .acts { flex-wrap: wrap; }
+  .acts .btn { flex: 1 1 auto; }
+  .no-live { flex-basis: 100%; }
 }

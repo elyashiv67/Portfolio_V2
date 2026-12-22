@@ -1,31 +1,29 @@
 import './About.css'
 import { useLanguage } from "./i18n/useLanguage.js";
 
-const skills = ["C#", "JavaScript", "React", "Node.js", "SQL", "Git", "Arduino", "C++", "Html", "Css" ];
-
 export default function About() {
-  const { t } = useLanguage();
+    const { t } = useLanguage();
 
-  return (
-    <section className="about" id="about">
-      <div className="section-label">{t.about.label}</div>
-      <div className="about-grid">
-        <h2 className="about-heading fade-in">
-          {t.about.heading.map((line, i) => (
-            <span key={i}>{line}{i < t.about.heading.length - 1 && <br />}</span>
-          ))}
-        </h2>
-        <div className="about-body fade-in">
-          {t.about.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-          <div className="skills-list">
-            {skills.map((s) => (
-              <span key={s} className="skill-tag">{s}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+    return (
+        <section className="band band-tight" id="about">
+            <div className="wrap">
+                <div className="head"><h2>{t.about.heading}</h2></div>
+                <div className="grid fx">
+                    <div className="tile story">
+                        <p className="story-lead">
+                            {t.about.storyBefore}<em>{t.about.storyEm}</em>{t.about.storyAfter}
+                        </p>
+                        <p className="story-more">{t.about.more}</p>
+                    </div>
+                    <div className="tile off">
+                        <div className="label">{t.about.offLabel}</div>
+                        <p className="off-text">
+                            {t.about.offBefore}<span>{t.about.offEm}</span>{t.about.offAfter}
+                        </p>
+                        <div className="hills" aria-hidden="true" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
 }
